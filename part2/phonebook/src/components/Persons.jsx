@@ -3,7 +3,7 @@ export const Persons = ({ persons }) => {
     <div>
       {persons.map((p) => (
         <p key={p.name}>
-          {p.name} - {p.phoneNumber}
+          {p.name} - {p.number}
         </p>
       ))}
     </div>
