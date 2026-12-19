@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Filter } from './components/Filter';
 import { PersonForm } from './components/PersonForm';
 import { Persons } from './components/Persons';
+import { Notification } from './components/Notification';
 import axios from 'axios';
 import personService from './services/personService';
 
@@ -11,6 +12,7 @@ const App = () => {
   const [newName, setNewName] = useState('');
   const [newNumber, setNewNumber] = useState('');
   const [search, setSearch] = useState('');
+  const [message, setMessage] = useState(null);
 
   useEffect(() => {
     axios.get('http://localhost:3001/persons').then((res) => {
@@ -44,6 +46,10 @@ const App = () => {
 
         setNewName('');
         setNewNumber('');
+        setMessage({ type: 'success', text: `Added ${person.name}` });
+        setTimeout(() => {
+          setMessage(null);
+        }, 3000);
       });
     }
 
@@ -66,6 +72,13 @@ const App = () => {
 
           setNewName('');
           setNewNumber('');
+          setMessage({
+            type: 'success',
+            text: `Updated ${updatedPerson.name}`,
+          });
+          setTimeout(() => {
+            setMessage(null);
+          }, 3000);
         })
         .catch((err) => {
           console.log(
@@ -94,6 +107,11 @@ const App = () => {
             `Failed to delete ${name}`,
             err.response?.data || err.message,
           );
+
+          setMessage({
+            type: 'error',
+            text: `Information of ${name} has already been removed from the server.`,
+          });
         });
     }
   };
@@ -101,6 +119,8 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      {message && <Notification message={message} />}
+
       <Filter search={search} onSearchChange={handleSearchChange} />
 
       <h2>Add new person</h2>

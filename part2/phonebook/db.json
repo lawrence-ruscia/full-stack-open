@@ -1,29 +1,24 @@
 {
   "persons": [
     {
-      "name": "Dupp",
-      "number": "65",
-      "id": "n9FqAbKmHwI"
-    },
-    {
-      "name": "Luffy",
-      "number": "2323",
-      "id": "ccVgjoj6f9c"
-    },
-    {
       "name": "zoro",
       "number": "232",
       "id": "76AGyWXzKs8"
     },
     {
-      "name": "Sanji",
-      "number": "07777",
-      "id": "V1h0MBHj4Nc"
+      "name": "Woro",
+      "number": "656",
+      "id": "YrXJnTo4IAM"
     },
     {
-      "name": "Brook",
-      "number": "6666",
-      "id": "PjivBCR-8y8"
+      "name": "Kaido",
+      "number": "000",
+      "id": "EzVJKMYrMO4"
+    },
+    {
+      "name": "BIg Mom",
+      "number": "235",
+      "id": "Gr3sbnGg1OI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
