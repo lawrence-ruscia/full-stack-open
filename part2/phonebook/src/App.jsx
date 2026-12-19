@@ -3,6 +3,7 @@ import { Filter } from './components/Filter';
 import { PersonForm } from './components/PersonForm';
 import { Persons } from './components/Persons';
 import axios from 'axios';
+import personService from './services/personService';
 
 const App = () => {
   const [persons, setPersons] = useState([]);
@@ -32,20 +33,69 @@ const App = () => {
   const handleFormSubmit = (e) => {
     e.preventDefault();
 
-    // handle name dupp
-    if (persons.some((p) => p.name == newName)) {
-      alert(`${newName} is already added to the phonebook`);
-      return;
+    const existingInfo = persons.find((p) => p.name === newName);
+
+    // Path: New Info
+    if (existingInfo === undefined || existingInfo === null) {
+      const newPerson = { name: newName, number: newNumber };
+      personService.addPerson(newPerson).then((person) => {
+        setPersons([...persons, person]);
+        console.log(`Added ${person.name}.`);
+
+        setNewName('');
+        setNewNumber('');
+      });
     }
 
-    setPersons([...persons, { name: newName, number: newNumber }]);
+    // Path: Existing Info
+    let confirmReplacePhone = false;
+    if (existingInfo !== undefined) {
+      confirmReplacePhone = confirm(
+        `${existingInfo.name} is already added to the phonebook, replace the old number with the new one?`,
+      );
+    }
 
-    setNewName('');
-    setNewNumber('');
+    if (confirmReplacePhone) {
+      const updatedPersonInfo = { ...existingInfo, number: newNumber };
+      personService
+        .updatePerson(existingInfo.id, updatedPersonInfo)
+        .then((updatedPerson) => {
+          setPersons(persons.filter((p) => p.name !== existingInfo.name));
+          setPersons((prev) => [...prev, updatedPerson]);
+          console.log(`Updated ${updatedPerson.name}.`);
+
+          setNewName('');
+          setNewNumber('');
+        })
+        .catch((err) => {
+          console.log(
+            `Failed to update ${updatedPersonInfo.name}`,
+            err.response?.data || err.message,
+          );
+        });
+    }
   };
 
   const handleSearchChange = (e) => {
     setSearch(e.target.value);
+  };
+
+  const handleDelete = (name, id) => {
+    const confirmDelete = window.confirm(`Delete ${name}?`);
+
+    if (confirmDelete) {
+      personService
+        .deletePerson(id)
+        .then((res) => {
+          setPersons(persons.filter((p) => p.id !== id));
+        })
+        .catch((err) => {
+          console.log(
+            `Failed to delete ${name}`,
+            err.response?.data || err.message,
+          );
+        });
+    }
   };
 
   return (
@@ -63,7 +113,7 @@ const App = () => {
       />
 
       <h3>Numbers</h3>
-      <Persons persons={filteredPersons} />
+      <Persons persons={filteredPersons} onDelete={handleDelete} />
     </div>
   );
 };

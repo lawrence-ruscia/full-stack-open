@@ -2,7 +2,7 @@ export const PersonForm = ({
   onSubmit,
   newName,
   onNameChange,
-  newPhoneNumber,
+  newNumber,
   onPhoneChange,
 }) => {
   return (
@@ -11,7 +11,7 @@ export const PersonForm = ({
         name: <input value={newName} onChange={onNameChange} />
       </div>
       <div>
-        number: <input value={newPhoneNumber} onChange={onPhoneChange} />
+        number: <input value={newNumber} onChange={onPhoneChange} />
       </div>
       <div>
         <button type='submit'>add</button>
