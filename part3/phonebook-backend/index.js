@@ -1,4 +1,5 @@
 import express from 'express';
+import morgan from 'morgan';
 import { phonebook } from './phonebook.js';
 
 const generateId = () => {
@@ -8,6 +9,15 @@ const generateId = () => {
 const app = express();
 
 app.use(express.json());
+
+morgan.token('body', (req, res) => {
+  if (req.method === 'POST' && req.body && Object.keys(req.body).length > 0) {
+    return JSON.stringify(req.body);
+  }
+
+  return '-';
+});
+app.use(morgan(':method :url :status :response-time ms - payload: :body'));
 
 app.get('/api/persons', (req, res) => {
   return res.json(phonebook);
@@ -71,6 +81,12 @@ ${new Date().toString()}
 
   res.end();
 });
+
+const unknownEndpoint = (request, response) => {
+  response.status(404).send({ error: 'unknown endpoint' });
+};
+
+app.use(unknownEndpoint);
 
 const PORT = 3001;
 app.listen(PORT, () => {
